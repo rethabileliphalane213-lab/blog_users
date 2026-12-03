@@ -19,6 +19,7 @@ function Main() {
     const [signinLoading,setSigninLoading]=useState(false)
     const [loginLoading,setLoginLoadin]=useState(false)
     const [addPostLoading,setAddPostLoading]=useState(false)
+    const [recoveryPinLoading,setRecoveryPinLoading]=useState(false)
 
 
     const[token,setToken]=useState(localStorage.getItem("token")||"")
@@ -426,7 +427,7 @@ try{
         });
         return
 }
-
+setRecoveryPinLoading(true)
       const response = await fetch(
             `${backendUrl}/login/pin_confirm`,
             {
@@ -469,6 +470,8 @@ try{
             errorMsg: "Unable to connect to the server",
             succesMsg: ""
         });
+    }finally{
+        setRecoveryPinLoading(false)
     }
 
 
@@ -770,6 +773,7 @@ setErrorOrSucces({
                             onClick={sendOtpPin}
                             newPassword={newPassword}
                             showInput={showInput}
+                            loading={recoveryPinLoading}
                         />
                     }
                 />
