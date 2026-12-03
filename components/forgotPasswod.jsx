@@ -195,13 +195,24 @@ function ForgotPassword({
                             className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/10"
                         />
 
-                        {loading?loadingStyle: <button
-                            type="button"
-                            className="mt-4 w-full rounded-xl bg-cyan-600 px-4 py-3 font-semibold text-white transition hover:bg-cyan-700 focus:outline-none focus:ring-4 focus:ring-cyan-500/20"
-                            onClick={onclick}
-                        >
-                            Send Recovery OTP
-                        </button>}
+                       {loading ? (
+    <div className="mt-4 flex w-full items-center justify-center rounded-xl bg-cyan-50 py-4">
+        <RiseLoader
+            color="#22d3ee"
+            loading={loading}
+            size={8}
+            aria-label="Loading Spinner"
+        />
+    </div>
+) : (
+    <button
+        type="button"
+        className="mt-4 w-full rounded-xl bg-cyan-600 px-4 py-3 font-semibold text-white transition hover:bg-cyan-700 focus:outline-none focus:ring-4 focus:ring-cyan-500/20"
+        onClick={onclick}
+    >
+        Send Recovery OTP
+    </button>
+)}
                        
                     </div>
 
