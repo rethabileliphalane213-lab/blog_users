@@ -508,7 +508,7 @@ async function passwordRecovery(e) {
             return;
         }
 
-        if (data.succes) {
+        if (data.success) {
             setErrorOrSucces({
                 errorMsg: "",
                 succesMsg: data.succes
