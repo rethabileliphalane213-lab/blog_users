@@ -227,11 +227,11 @@ const loadingStyle =
                             </p>
                         </div>
                     ) : (
-                        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                        <div className="flex w-full flex-col gap-10">
                             {posts.map((item) => (
                                 <article
                                     key={item.id}
-                                    className="relative flex h-full flex-col overflow-visible rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                                    className="relative flex min-h-screen w-full flex-col overflow-visible border border-slate-200 bg-white shadow-sm"
                                 >
                                     {/* Three-dot options */}
                                     <div className="absolute right-4 top-4 z-20">
