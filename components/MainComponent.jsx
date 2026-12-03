@@ -454,13 +454,12 @@ try{
                 errorMsg: "",
                 succesMsg: data.succes
             });
-        }
-if(data.succes==="Your Password has Been Reset.Enter new Password"){
-    setShowInput({
+            setShowInput({
         ...showInput,
         showPassword:true
     })
-}
+        }
+
 
 
 } catch (e) {
@@ -514,14 +513,12 @@ async function passwordRecovery(e) {
                 errorMsg: "",
                 succesMsg: data.succes
             });
-        }
-        if(data.succes==="If an account exists, a recovery OTP will be sent."){
-            setShowInput({
+             setShowInput({
                 ...showInput,
                 otpPin:true
             })
         }
-
+        
     } catch (e) {
         console.error(e);
 
