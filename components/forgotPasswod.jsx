@@ -1,4 +1,6 @@
 import { Navigate } from "react-router-dom";
+import { RiseLoader } from "react-spinners";
+
 
 function ForgotPassword({
     email,
