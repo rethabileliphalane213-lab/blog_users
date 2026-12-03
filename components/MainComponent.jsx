@@ -56,7 +56,7 @@ const [post,setPost]=useState({
 const [fetchPost,setFetchPost]=useState([])
 const[goToLog,setGoToLog]=useState(false)
 const [otpRecovery,setOtpRecovery]=useState({
-    pin:0,
+    pin:"",
     newPassword:""
 })
 //////////////////////////////////////////////////////////////////////////////////////////

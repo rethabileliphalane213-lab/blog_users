@@ -109,8 +109,7 @@ const loadingStyle =
                         />
                     </div>
 
-                    {/* Forgot Password */}
-                    {notification.errorMsg === "Incorrect Password" && (
+                  
                         <div className="text-right">
                             <Link
                                 to="/recover_password"
@@ -119,7 +118,7 @@ const loadingStyle =
                                 Forgot your password?
                             </Link>
                         </div>
-                    )}
+                    
 
                     {/* Submit */}
                     <button
