@@ -765,6 +765,7 @@ setErrorOrSucces({
                     element={
                         <ForgotPassword
                             onChange={newPsswordChange}
+                            onEmailChange={loghandleChange}
                             onclick={passwordRecovery}
                             notification={errorOrSucess}
                             email={logger.email}
