@@ -20,6 +20,7 @@ function Main() {
     const [loginLoading,setLoginLoadin]=useState(false)
     const [addPostLoading,setAddPostLoading]=useState(false)
     const [recoveryPinLoading,setRecoveryPinLoading]=useState(false)
+    const [recoveryLoading,setRecoveryLoading]=useState(false)
 
 
     const[token,setToken]=useState(localStorage.getItem("token")||"")
@@ -487,6 +488,7 @@ async function passwordRecovery(e) {
         return;
     }
 
+    setRecoveryLoading(true);
     try {
         const response = await fetch(
             `${backendUrl}/login/recovery`,
@@ -529,6 +531,8 @@ async function passwordRecovery(e) {
             errorMsg: "Unable to connect to the server",
             succesMsg: ""
         });
+    } finally {
+        setRecoveryLoading(false);
     }
 }
 async function updatePost(id, formData) {
@@ -773,7 +777,8 @@ setErrorOrSucces({
                             onClick={sendOtpPin}
                             newPassword={newPassword}
                             showInput={showInput}
-                            loading={recoveryPinLoading}
+                            loading={recoveryLoading}
+                            otpLoading={recoveryPinLoading}
                         />
                     }
                 />
